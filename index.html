@@ -1,11 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PH-A4 JobTracker</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PH A4 Job Tracker</title>
+
+  <!-- Font Final  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-    
+  <!-- Take class name simple and readable  -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <h1 class="brand">Job Application Tracker</h1>
+
+      <div class="stats">
+        <div class="stat">
+          <p class="stat__label">TOTAL</p>
+          <p class="stat__value" id="totalCount">0</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label">INTERVIEW</p>
+          <p class="stat__value stat__value--green" id="interviewCount">0</p>
+        </div>
+        <div class="stat">
+          <p class="stat__label">REJECTED</p>
+          <p class="stat__value stat__value--red" id="rejectedCount">0</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Available Jobs in header -->
+    <section class="section">
+      <div class="section__head">
+        <div>
+          <h2 class="section__title">Available Jobs</h2>
+          <p class="section__subtitle">Track your applications, update status, and keep the dashboard in sync.</p>
+        </div>
+
+        <div class="section__count">
+          <span class="section__countLabel" id="activeTabLabel">All</span>
+          <span class="section__countValue" id="tabCount">0 jobs</span>
+        </div>
+      </div>
+
+      <!-- Tabs Areas -->
+      <div class="tabs" role="tablist" aria-label="Job tabs">
+        <button class="tab tab--active" data-tab="all" role="tab" aria-selected="true">All</button>
+        <button class="tab" data-tab="interview" role="tab" aria-selected="false">Interview</button>
+        <button class="tab" data-tab="rejected" role="tab" aria-selected="false">Rejected</button>
+      </div>
+
+      <!-- Jobs area -->
+      <div id="jobsArea" class="jobs"></div>
+
+      <!-- Empty State used for Interview/Rejected tabs when empty -->
+
+      <div id="emptyState" class="empty hidden" aria-live="polite">
+        <div class="empty__icon" aria-hidden="true">
+
+          <!-- simple inline SVG so no extra asset needed -->
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 3h10a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 7h6M9 11h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="empty__title" id="emptyTitle">No jobs available</h3>
+        <p class="empty__text" id="emptyText">Try switching back to <b>All</b> tab to see the full list.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+       <a class="link link-primary" href="https://github.com/Hafizur-Rahman-SD" target="_blank" rel="noreferrer">
+            Hafizur on GitHub
+          </a>
+
+    </div>
+  </footer>
+
+  <script src="./js/app.js"></script>
 </body>
 </html>
